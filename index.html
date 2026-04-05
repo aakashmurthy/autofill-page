@@ -475,9 +475,17 @@
       combine();
     });
 
-    // Zip: digits and hyphens only
+    // Zip: digits and hyphens only — persist to localStorage
+    const ZIP_KEY = 'card_formatter_zip';
+    const savedZip = localStorage.getItem(ZIP_KEY);
+    if (savedZip) {
+      zipEl.value = savedZip;
+      combine();
+    }
+
     zipEl.addEventListener('input', function () {
       this.value = this.value.replace(/[^\d-]/g, '').slice(0, 10);
+      localStorage.setItem(ZIP_KEY, this.value);
       combine();
     });
 
